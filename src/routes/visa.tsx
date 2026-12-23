@@ -44,7 +44,7 @@ function VisaPage() {
           {visas.map((visa) => (
             <article
               key={visa.country}
-              className="flex flex-col rounded-xl border border-border bg-card p-6"
+              className="flex flex-col glass rounded-2xl p-6"
             >
               <p className="text-[11px] uppercase tracking-wider text-muted-foreground">
                 {visa.type}
@@ -80,7 +80,7 @@ function VisaPage() {
         </h2>
         <ol className="mt-10 grid gap-5 md:grid-cols-3">
           {visaSteps.map((step, i) => (
-            <li key={step.title} className="rounded-xl border border-border p-6">
+            <li key={step.title} className="glass rounded-2xl p-6">
               <span className="inline-flex size-10 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground">
                 {i + 1}
               </span>

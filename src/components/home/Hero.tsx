@@ -176,7 +176,7 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="relative mx-auto grid w-full max-w-7xl grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center px-5 pb-8 sm:px-8 lg:pl-24">
+      <div className="relative mx-auto grid w-full max-w-7xl grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center px-5 pb-32 sm:px-8 lg:pb-8 lg:pl-24">
         <p className="truncate text-2xl font-bold text-foreground/15 sm:text-4xl" aria-hidden>
           {next.name}
         </p>
@@ -185,7 +185,7 @@ export function Hero() {
             type="button"
             onClick={() => go(-1)}
             aria-label="Previous destination"
-            className="inline-flex size-10 items-center justify-center rounded-full bg-foreground/15 backdrop-blur-md transition-colors hover:bg-foreground/30"
+            className="inline-flex size-10 items-center justify-center glass rounded-full transition-colors hover:bg-foreground/30"
           >
             <ChevronLeft className="size-4" />
           </button>
@@ -193,7 +193,7 @@ export function Hero() {
             type="button"
             onClick={() => go(1)}
             aria-label="Next destination"
-            className="inline-flex size-10 items-center justify-center rounded-full bg-foreground/15 backdrop-blur-md transition-colors hover:bg-foreground/30"
+            className="inline-flex size-10 items-center justify-center glass rounded-full transition-colors hover:bg-foreground/30"
           >
             <ChevronRight className="size-4" />
           </button>

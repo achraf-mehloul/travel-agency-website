@@ -19,7 +19,7 @@ export function SearchBar({ fields, cta }: { fields: SearchField[]; cta: string 
   return (
     <form
       onSubmit={onSubmit}
-      className="grid gap-4 rounded-xl bg-foreground p-5 text-background shadow-card [color-scheme:light] sm:grid-cols-2 lg:flex lg:items-end lg:gap-6 lg:px-7"
+      className="grid gap-4 rounded-2xl border border-foreground/40 bg-foreground/85 p-5 backdrop-blur-xl text-background shadow-card [color-scheme:light] sm:grid-cols-2 lg:flex lg:items-end lg:gap-6 lg:px-7"
     >
       {fields.map(({ label, type, defaultValue, icon: Icon }) => (
         <label

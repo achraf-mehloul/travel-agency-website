@@ -20,7 +20,7 @@ export function Services() {
           <Link
             key={to}
             to={to}
-            className="group rounded-xl border border-border bg-card p-6 transition-colors hover:border-primary"
+            className="group glass rounded-2xl p-6 transition-colors hover:border-primary"
           >
             <span className="inline-flex size-11 items-center justify-center rounded-full bg-primary text-primary-foreground">
               <Icon className="size-5" />

@@ -52,7 +52,7 @@ function HotelsPage() {
           {hotels.map((hotel) => (
             <article
               key={hotel.name}
-              className="flex flex-col overflow-hidden rounded-xl border border-border bg-card"
+              className="flex flex-col overflow-hidden glass rounded-2xl"
             >
               <img
                 src={hotel.image}

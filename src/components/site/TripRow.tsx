@@ -7,7 +7,7 @@ import { formatDZD } from "@/lib/site";
 /** One flight or ferry crossing in a results list. */
 export function TripRow({ trip, icon: Icon }: { trip: Trip; icon: LucideIcon }) {
   return (
-    <article className="grid gap-5 rounded-xl border border-border bg-card p-5 md:grid-cols-[11rem_minmax(0,1fr)_auto] md:items-center md:gap-8 md:px-7">
+    <article className="grid gap-5 glass rounded-2xl p-5 md:grid-cols-[11rem_minmax(0,1fr)_auto] md:items-center md:gap-8 md:px-7">
       <div className="min-w-0">
         <p className="text-[11px] uppercase tracking-wider text-muted-foreground">{trip.date}</p>
         <p className="mt-1 truncate text-sm font-semibold">{trip.operator}</p>
