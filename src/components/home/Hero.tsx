@@ -15,7 +15,13 @@ export function Hero() {
   const settleTimer = useRef<number | undefined>(undefined);
   const total = destinations.length;
 
-  useEffect(() => () => window.clearTimeout(settleTimer.current), []);
+  // Background videos play only for visitors who have not asked for reduced motion.
+  const [playVideo, setPlayVideo] = useState(false);
+
+  useEffect(() => {
+    setPlayVideo(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    return () => window.clearTimeout(settleTimer.current);
+  }, []);
 
   const current = destinations[index];
   const next = destinations[(index + 1) % total];
@@ -91,7 +97,7 @@ export function Hero() {
   };
 
   return (
-    <section className="relative flex min-h-svh flex-col overflow-hidden">
+    <section className="on-photo relative flex min-h-svh flex-col overflow-hidden">
       {destinations.map((d, i) => (
         <img
           key={d.name}
@@ -106,7 +112,21 @@ export function Hero() {
           )}
         />
       ))}
-      <div className="absolute inset-0 bg-linear-to-r from-background/85 via-background/45 to-background/10" />
+      {playVideo && (
+        <video
+          key={current.video}
+          src={current.video}
+          autoPlay
+          muted
+          loop
+          playsInline
+          aria-hidden
+          tabIndex={-1}
+          onCanPlay={(e) => e.currentTarget.classList.remove("opacity-0")}
+          className="absolute inset-0 size-full object-cover opacity-0 transition-opacity duration-700"
+        />
+      )}
+      <div className="absolute inset-0 bg-linear-to-r from-background/85 via-background/50 to-background/25" />
       <div className="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-background to-transparent" />
 
       <div className="relative mx-auto grid w-full max-w-7xl flex-1 items-center gap-10 px-5 pb-8 pt-28 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-6 lg:pl-24">

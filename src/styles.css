@@ -78,6 +78,49 @@
 }
 
 :root {
+  color-scheme: light;
+  --radius: 0.75rem;
+  --background: oklch(0.975 0.008 255);
+  --foreground: oklch(0.22 0.05 262);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.05 262);
+  --popover: var(--card);
+  --popover-foreground: var(--card-foreground);
+  --primary: oklch(0.5 0.15 262);
+  --primary-foreground: oklch(0.985 0.003 248);
+  --secondary: oklch(0.94 0.012 255);
+  --secondary-foreground: oklch(0.22 0.05 262);
+  --muted: oklch(0.94 0.012 255);
+  --muted-foreground: oklch(0.47 0.04 260);
+  --accent: oklch(0.92 0.02 258);
+  --accent-foreground: oklch(0.22 0.05 262);
+  --brand: oklch(0.75 0.17 60);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0.003 248);
+  --border: oklch(0.22 0.05 262 / 12%);
+  --input: oklch(0.22 0.05 262 / 18%);
+  --ring: oklch(0.5 0.15 262);
+  --glass-bg: oklch(1 0 0 / 55%);
+  --glass-border: oklch(0.22 0.05 262 / 12%);
+  --glass-bar: oklch(1 0 0 / 74%);
+  --shadow-card: 0 18px 40px -20px oklch(0.4 0.1 262 / 0.4);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(1 0 0);
+  --sidebar-foreground: oklch(0.22 0.05 262);
+  --sidebar-primary: oklch(0.5 0.15 262);
+  --sidebar-primary-foreground: oklch(0.985 0.003 248);
+  --sidebar-accent: oklch(0.92 0.02 258);
+  --sidebar-accent-foreground: oklch(0.22 0.05 262);
+  --sidebar-border: oklch(0.22 0.05 262 / 12%);
+  --sidebar-ring: oklch(0.5 0.15 262);
+}
+
+.dark,
+.on-photo {
   color-scheme: dark;
   --radius: 0.75rem;
   --background: oklch(0.19 0.045 262);
@@ -100,6 +143,9 @@
   --border: oklch(1 0 0 / 12%);
   --input: oklch(1 0 0 / 16%);
   --ring: oklch(0.65 0.13 262);
+  --glass-bg: oklch(1 0 0 / 9%);
+  --glass-border: oklch(1 0 0 / 18%);
+  --glass-bar: oklch(0.19 0.045 262 / 72%);
   --shadow-card: 0 24px 48px -20px oklch(0.1 0.04 262 / 0.8);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
@@ -116,40 +162,9 @@
   --sidebar-ring: oklch(0.65 0.13 262);
 }
 
-.dark {
-  color-scheme: dark;
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: var(--card);
-  --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+/* Sections drawn over a photo or video keep the night palette in day mode. */
+.on-photo {
+  color: var(--foreground);
 }
 
 @layer base {
@@ -175,10 +190,17 @@
   }
 }
 
-/* Frosted glass surface used for cards, bars and round buttons. */
+/* Frosted glass surfaces: cards and buttons, and the more solid phone tab bar. */
 @utility glass {
-  background-color: color-mix(in oklab, var(--foreground) 9%, transparent);
-  border: 1px solid color-mix(in oklab, var(--foreground) 18%, transparent);
+  background-color: var(--glass-bg);
+  border: 1px solid var(--glass-border);
   backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: var(--shadow-card);
+}
+
+@utility glass-bar {
+  background-color: var(--glass-bar);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(22px) saturate(1.6);
   box-shadow: var(--shadow-card);
 }

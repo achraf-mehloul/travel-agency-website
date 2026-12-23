@@ -10,7 +10,7 @@ type PageHeroProps = {
 
 export function PageHero({ image, eyebrow, title, text, children }: PageHeroProps) {
   return (
-    <section className="relative isolate flex min-h-[36rem] flex-col justify-end overflow-hidden">
+    <section className="on-photo relative isolate flex min-h-[36rem] flex-col justify-end overflow-hidden">
       <img
         src={image}
         alt=""
