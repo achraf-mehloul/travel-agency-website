@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Shared layout (Navbar, Footer) lives in `src/components/site` and is mounted in `__root.tsx`; page sections live in `src/components/<page>`, mock data in `src/data`. Why: each page is built in a separate phase and must reuse the same shell.
+- Site name, nav items and price formatting come from `src/lib/site.ts`; always format prices with `formatDZD`. Why: one place to rename the brand and keep the currency consistent.
