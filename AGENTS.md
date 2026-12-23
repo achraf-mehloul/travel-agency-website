@@ -32,3 +32,4 @@ use the editor.
 ## Project rules
 - Shared layout (Navbar, Footer) lives in `src/components/site` and is mounted in `__root.tsx`; page sections live in `src/components/<page>`, mock data in `src/data`. Why: each page is built in a separate phase and must reuse the same shell.
 - Site name, nav items and price formatting come from `src/lib/site.ts`; always format prices with `formatDZD`. Why: one place to rename the brand and keep the currency consistent.
+- Images are real files in `public/images`, referenced by plain paths (`/images/x.jpg`); never `.asset.json` pointers. Why: the user uploads the site to their own hosting.
