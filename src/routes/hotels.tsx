@@ -1,8 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { CalendarDays, Check, MapPin, Star, Users } from "lucide-react";
+import { CalendarDays, MapPin, Star, Users } from "lucide-react";
 
 import { BookButton } from "@/components/site/BookButton";
 import { PageHero } from "@/components/site/PageHero";
+import { PhotoCard } from "@/components/site/PhotoCard";
+import { SectionHeading } from "@/components/site/SectionHeading";
 import { SearchBar, type SearchField } from "@/components/site/SearchBar";
 import { hotels } from "@/data/hotels";
 import { formatDZD } from "@/lib/site";
@@ -35,6 +37,7 @@ function HotelsPage() {
   return (
     <>
       <PageHero
+        path="/hotels"
         image="/images/hero-hotels.jpg"
         eyebrow="Hotel Booking"
         title="Stay Somewhere Special"
@@ -44,52 +47,45 @@ function HotelsPage() {
       </PageHero>
 
       <section id="results" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-14 sm:px-8 lg:py-20">
-        <h2 className="text-3xl font-extrabold uppercase tracking-tight sm:text-4xl">
-          Featured Hotels
-        </h2>
-        <p className="mt-3 text-sm text-muted-foreground">Prices per night for two guests.</p>
+        <SectionHeading
+          eyebrow="Hand-picked"
+          title="Featured Hotels"
+          text="Prices per night for two guests."
+        />
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {hotels.map((hotel) => (
-            <article
-              key={hotel.name}
-              className="flex flex-col overflow-hidden glass rounded-2xl"
-            >
-              <img
-                src={hotel.image}
-                alt={hotel.name}
-                width={960}
-                height={720}
-                loading="lazy"
-                className="aspect-[4/3] w-full object-cover"
-              />
-              <div className="flex flex-1 flex-col p-5">
-                <div className="flex gap-1" role="img" aria-label={`${hotel.stars} star hotel`}>
-                  {Array.from({ length: hotel.stars }, (_, i) => (
-                    <Star key={i} className="size-3 fill-brand text-brand" />
-                  ))}
-                </div>
-                <h3 className="mt-3 text-base font-semibold">{hotel.name}</h3>
-                <p className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">
-                  <MapPin className="size-3.5" aria-hidden />
-                  {hotel.city}
-                </p>
-                <ul className="mt-4 grid gap-1.5 text-xs text-foreground/80">
-                  {hotel.perks.map((perk) => (
-                    <li key={perk} className="flex items-center gap-2">
-                      <Check className="size-3.5 text-primary" aria-hidden />
-                      {perk}
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-auto flex items-end justify-between gap-3 pt-6">
-                  <p>
-                    <span className="block text-[11px] text-muted-foreground">Per night</span>
-                    <span className="text-base font-bold">{formatDZD(hotel.pricePerNight)}</span>
-                  </p>
-                  <BookButton />
-                </div>
+            <PhotoCard key={hotel.name} image={hotel.image} alt={hotel.name}>
+              <div
+                className="glass mb-auto flex gap-1 self-start rounded-full px-3 py-2"
+                role="img"
+                aria-label={`${hotel.stars} star hotel`}
+              >
+                {Array.from({ length: hotel.stars }, (_, i) => (
+                  <Star key={i} className="size-3 fill-brand text-brand" />
+                ))}
               </div>
-            </article>
+              <h3 className="text-lg font-bold leading-tight">{hotel.name}</h3>
+              <p className="mt-1.5 flex items-center gap-1.5 text-xs text-foreground/75">
+                <MapPin className="size-3.5 shrink-0" aria-hidden />
+                <span className="truncate">{hotel.city}</span>
+              </p>
+              <ul className="mt-3 flex flex-wrap gap-1.5">
+                {hotel.perks.map((perk) => (
+                  <li key={perk} className="rounded-full bg-foreground/15 px-2.5 py-1 text-[11px] font-medium">
+                    {perk}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-4 flex items-end justify-between gap-3 border-t border-foreground/20 pt-4">
+                <p className="min-w-0">
+                  <span className="block text-[10px] font-semibold uppercase tracking-widest text-foreground/60">
+                    Per night
+                  </span>
+                  <span className="text-base font-extrabold">{formatDZD(hotel.pricePerNight)}</span>
+                </p>
+                <BookButton className="shrink-0" />
+              </div>
+            </PhotoCard>
           ))}
         </div>
       </section>

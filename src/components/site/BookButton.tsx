@@ -9,7 +9,7 @@ export function BookButton({ label = "Book Now", className }: { label?: string; 
       type="button"
       onClick={() => toast("Online booking is not connected yet in this template.")}
       className={cn(
-        "inline-flex items-center justify-center rounded-md bg-primary px-5 py-2.5 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/85",
+        "inline-flex items-center justify-center rounded-full bg-primary px-5 py-2.5 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/85",
         className,
       )}
     >

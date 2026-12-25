@@ -25,3 +25,11 @@ export const ferries: Trip[] = [
   { operator: "Algérie Ferries", date: "Wed, 20 Jan 2027", from: { time: "10:00", place: "Skikda" }, to: { time: "08:00", place: "Marseille" }, duration: "22h", note: "Seat or cabin", price: 31000 },
   { operator: "Algérie Ferries", date: "Thu, 21 Jan 2027", from: { time: "11:00", place: "Béjaïa" }, to: { time: "08:00", place: "Marseille" }, duration: "21h", note: "Seat or cabin", price: 30500 },
 ];
+
+/** Popular flight destinations shown as photo cards, with the lowest fare from Algiers. */
+export const flightRoutes = [
+  { city: "Istanbul", country: "Turkey", image: "/images/card-istanbul.jpg", price: 62000 },
+  { city: "Dubai", country: "United Arab Emirates", image: "/images/card-dubai.jpg", price: 115000 },
+  { city: "Cairo", country: "Egypt", image: "/images/card-egypt.jpg", price: 74000 },
+  { city: "Bangkok", country: "Thailand", image: "/images/card-thailand.jpg", price: 138000 },
+];
